@@ -1,0 +1,25 @@
+75 episodes, 18250 frames
+arm jumps over 12: 19 in 19 episodes
+gripper jumps over 20: 2
+ episode  frame    kind  size     biggest_joint  joint_change
+       1     96     arm  21.5    wrist_flex.pos         -17.0
+       4    200     arm  32.0    wrist_flex.pos          26.5
+      21    119     arm  33.7    wrist_flex.pos         -29.5
+      23    125     arm  25.3    wrist_flex.pos         -20.1
+      25    218     arm  37.0 shoulder_lift.pos         -27.9
+      26    131     arm  14.8 shoulder_lift.pos          10.5
+      30     84 gripper  30.1       gripper.pos         -30.1
+      31    222     arm  28.4    wrist_flex.pos          25.5
+      34    241 gripper  31.7       gripper.pos          31.7
+      37    261     arm  20.4    wrist_flex.pos          15.9
+      42    277     arm  21.9    wrist_flex.pos          17.1
+      45     50     arm  16.7 shoulder_lift.pos          13.7
+      47    225     arm  38.2    wrist_flex.pos          33.0
+      51    137     arm  14.3 shoulder_lift.pos          13.9
+      57    196     arm  42.5    wrist_flex.pos          33.4
+      58    239     arm  20.6    wrist_flex.pos          19.0
+      59    174     arm  32.3    wrist_flex.pos          23.9
+      61    253     arm  23.8    wrist_flex.pos          17.0
+      63    196     arm  19.9 shoulder_lift.pos         -13.8
+      64    148     arm  32.2 shoulder_lift.pos          24.5
+      67    258     arm  39.7    wrist_flex.pos          33.4

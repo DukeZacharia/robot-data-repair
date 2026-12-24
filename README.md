@@ -1,6 +1,6 @@
-# Finding command jumps in a public robot dataset
+# Command jumps in a robot arm dataset
 
-I checked a public robot-arm dataset for sudden jumps in its commands, looked at each jump frame by frame, and made a filtered copy without the affected recordings.
+I went through a public SO-101 dataset looking for sudden jumps in the arm commands. 10 of the 75 episodes had one, so I made a copy without them.
 
 ![Before: 75 recordings, 10 with a jump. After: 65 recordings, none with a jump over 20.](report/before-after.png)
 
@@ -8,21 +8,21 @@ I checked a public robot-arm dataset for sudden jumps in its commands, looked at
 |---|---:|---:|
 | Episodes | 75 | 65 |
 | Frames | 18,250 | 15,848 |
-| Command jumps over 20 (gripper excluded) | 15, in 10 episodes | 0 |
+| Jumps over 20 (no gripper) | 15, in 10 episodes | 0 |
 
-The 10 episodes were **removed, not repaired**. That cost 2,402 frames, or 13.2% of the data.
+I removed those episodes, I didn't repair them. It cost 2,402 frames (13.2%).
 
-## The dataset
+## Dataset
 
-[`sreetz-nv/so101_teleop_vials_rack_left`](https://huggingface.co/datasets/sreetz-nv/so101_teleop_vials_rack_left) holds 75 teleoperated recordings of an SO-101 arm, at 30 frames per second in LeRobot v3.0 format. NVIDIA's SO-101 course lists it as [75 sim-only demonstrations](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html), so the arm movements described here happened in simulation.
+[`sreetz-nv/so101_teleop_vials_rack_left`](https://huggingface.co/datasets/sreetz-nv/so101_teleop_vials_rack_left): 75 teleoperated episodes, 30 fps, LeRobot v3.0. It's all simulation, NVIDIA lists it as [sim-only](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html) in their SO-101 course.
 
 ## What I found
 
-**The file structure was clean.** [trajlens](https://pypi.org/project/trajlens/), a dataset validator, gave the original 100/100. By default it skips four slower checks on datasets hosted online, including video decoding. None of the checks it listed looks for jumps in motion, so this result and the jumps below don't contradict each other.
+I ran [trajlens](https://pypi.org/project/trajlens/) first and it gave the dataset 100/100. That covers the file structure. It skips a few slow checks on online datasets, and nothing in its list looks for jumps in the motion.
 
-**Ten episodes contained a command jump.** I compared each joint command with the one before it and flagged any change over 20 units. This found 15 joint jumps at 10 moments, one moment per episode. All 10 involved the wrist, and 5 also involved the shoulder.
+So I compared each joint command with the previous frame and flagged anything that changed by more than 20. That gave 15 joint jumps in 10 episodes. The wrist is involved every time, the shoulder in 5 of them.
 
-**The arm rushed to catch up.** In episode 31, the wrist command changed by 0.7, then 25.5, then 2.4. The arm's own step rose from 0.2 to 8.8, then faded over the next frames. Across the dataset, 99.9% of wrist steps are under 8.3.
+Episode 31 is a good example. The wrist command changes by 0.7, then 25.5, then 2.4. The arm can't follow that in one frame: its own step goes from 0.2 to 8.8 and then dies down. For scale, 99.9% of wrist steps in the dataset are under 8.3.
 
 ![Episode 31: the wrist command changes by 25.5 in one frame, while the simulated arm peaks at 8.8 and then slows down.](report/jump-episode-31.png)
 
@@ -49,30 +49,30 @@ The 10 episodes were **removed, not repaired**. That cost 2,402 frames, or 13.2%
 
 </details>
 
-## What might have caused it
+## Why does it happen?
 
-I don't know the cause for certain. The commands never froze before a jump, and each jump was a single large step between small ones. A brief pause in the control loop while the operator kept moving would fit that pattern, but a very fast hand movement isn't ruled out.
+I don't know. The commands never freeze before a jump, it's just one big step between small ones. Maybe the control loop paused for a moment while the operator kept moving, maybe the operator was just fast.
 
-## Why I removed the episodes
+## Why remove whole episodes?
 
-Smoothing the commands would have hidden the jump without changing what the arm did, so the commands would no longer match the recorded motion. Removing whole episodes is simple and easy to check, but it also discards good frames. Cutting out only the affected section would keep more data.
+If I smoothed the commands, they wouldn't match what the arm did anymore. Dropping the episodes is easy to check, but it throws away good frames too. Cutting only the bad part would keep more data.
 
-## Earlier work
+## I wasn't the first
 
-I didn't discover these jumps. A [public audit by jbpark0826](https://discuss.huggingface.co/t/report-cards-01-three-public-lerobot-datasets-audited/191907) had already reported 15 abrupt command jumps in this dataset, and it led me here. In the follow-up discussion, the author found that the arm ramps after the command instead of jumping with it, which points away from dropped frames. They left open whether the cause was a fast hand or a teleoperation artefact.
+jbpark0826 had already [audited this dataset](https://discuss.huggingface.co/t/report-cards-01-three-public-lerobot-datasets-audited/191907) and reported 15 jumps, which is how I got here. That thread also looks at how the arm ramps up after the command, and leaves the cause open.
 
-The two results are not the same, even though both total 15. The audit flagged 15 episodes, using its own threshold and including the gripper. My scan found 15 joint jumps in 10 episodes and leaves the gripper out. So **at least 5 episodes that the audit flagged are still in the filtered copy**, and I haven't compared the two lists episode by episode.
+Both of us got 15, but it's not the same 15. The audit flagged 15 episodes, with its own threshold and the gripper included. Mine is 15 joint jumps in 10 episodes, without the gripper. So at least 5 of the episodes flagged there are still in my copy. I haven't compared the two lists.
 
-## Limits
+## Keep in mind
 
-- The limit of 20 is a value I chose, not a standard. A different limit would flag different episodes.
-- All 65 remaining episodes still point to their original video files. I haven't tested the filtered copy in training.
-- Still frames around all 10 jumps, from both cameras, show the arm speeding up with no visible cut. They don't show what caused the jumps.
-- I didn't train a model, so I can't say whether removing these episodes improves results.
+- 20 is a number I picked. Another limit gives other episodes.
+- The remaining 65 episodes still point to their original video files.
+- Still frames around the 10 jumps show the arm speeding up, with no visible cut. They don't show why.
+- I haven't trained anything on this, so I can't say if it helps.
 
-## Reproduce it
+## Run it yourself
 
-You need Python 3.12 or newer.
+Python 3.12 or newer.
 
 ```bash
 pip install huggingface_hub pandas pyarrow trajlens 'lerobot[dataset]'
@@ -99,4 +99,4 @@ lerobot-edit-dataset \
 python scripts/check_fixed.py
 ```
 
-This repository contains only scripts and findings. The dataset page showed no licence on 24 December 2026, so the filtered copy isn't included.
+The dataset page had no licence when I checked, so the data isn't in this repo, only the scripts and results.

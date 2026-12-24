@@ -1,0 +1,15 @@
+# Dataset files (no licence, do not publish)
+original/
+fixed/
+*.parquet
+*.mp4
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/

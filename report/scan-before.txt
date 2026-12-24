@@ -1,0 +1,53 @@
+Fetching 78 files:   0%|          | 0/78 [00:00<?, ?it/s]Fetching 78 files:   1%|▏         | 1/78 [00:02<03:35,  2.79s/it]Fetching 78 files:   6%|▋         | 5/78 [00:02<00:32,  2.26it/s]Fetching 78 files:   9%|▉         | 7/78 [00:03<00:27,  2.62it/s]Fetching 78 files:  12%|█▏        | 9/78 [00:04<00:29,  2.36it/s]Fetching 78 files:  17%|█▋        | 13/78 [00:04<00:17,  3.80it/s]Fetching 78 files:  19%|█▉        | 15/78 [00:05<00:13,  4.52it/s]Fetching 78 files:  21%|██        | 16/78 [00:05<00:15,  3.94it/s]Fetching 78 files:  22%|██▏       | 17/78 [00:06<00:19,  3.12it/s]Fetching 78 files:  27%|██▋       | 21/78 [00:06<00:11,  4.75it/s]Fetching 78 files:  29%|██▉       | 23/78 [00:06<00:10,  5.42it/s]Fetching 78 files:  31%|███       | 24/78 [00:07<00:12,  4.30it/s]Fetching 78 files:  32%|███▏      | 25/78 [00:07<00:15,  3.41it/s]Fetching 78 files:  37%|███▋      | 29/78 [00:08<00:09,  5.18it/s]Fetching 78 files:  40%|███▉      | 31/78 [00:08<00:08,  5.55it/s]Fetching 78 files:  41%|████      | 32/78 [00:08<00:10,  4.56it/s]Fetching 78 files:  42%|████▏     | 33/78 [00:09<00:12,  3.52it/s]Fetching 78 files:  47%|████▋     | 37/78 [00:09<00:07,  5.14it/s]Fetching 78 files:  50%|█████     | 39/78 [00:10<00:06,  5.76it/s]Fetching 78 files:  51%|█████▏    | 40/78 [00:10<00:08,  4.60it/s]Fetching 78 files:  53%|█████▎    | 41/78 [00:11<00:10,  3.47it/s]Fetching 78 files:  58%|█████▊    | 45/78 [00:11<00:06,  5.22it/s]Fetching 78 files:  59%|█████▉    | 46/78 [00:11<00:05,  5.64it/s]Fetching 78 files:  60%|██████    | 47/78 [00:11<00:05,  5.90it/s]Fetching 78 files:  62%|██████▏   | 48/78 [00:12<00:07,  4.10it/s]Fetching 78 files:  63%|██████▎   | 49/78 [00:12<00:09,  3.22it/s]Fetching 78 files:  67%|██████▋   | 52/78 [00:13<00:04,  5.68it/s]Fetching 78 files:  69%|██████▉   | 54/78 [00:13<00:04,  5.40it/s]Fetching 78 files:  71%|███████   | 55/78 [00:13<00:04,  5.61it/s]Fetching 78 files:  72%|███████▏  | 56/78 [00:14<00:05,  4.06it/s]Fetching 78 files:  73%|███████▎  | 57/78 [00:14<00:06,  3.30it/s]Fetching 78 files:  77%|███████▋  | 60/78 [00:14<00:03,  5.47it/s]Fetching 78 files:  78%|███████▊  | 61/78 [00:15<00:03,  4.51it/s]Fetching 78 files:  82%|████████▏ | 64/78 [00:15<00:03,  4.52it/s]Fetching 78 files:  83%|████████▎ | 65/78 [00:16<00:03,  3.78it/s]Fetching 78 files:  87%|████████▋ | 68/78 [00:16<00:01,  5.76it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"event": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.", "level": "warning", "timestamp": "2026-12-24T01:19:03.033630Z"}
+Fetching 78 files:  88%|████████▊ | 69/78 [00:16<00:01,  4.69it/s]Fetching 78 files:  94%|█████████▎| 73/78 [00:17<00:00,  6.92it/s]Fetching 78 files:  95%|█████████▍| 74/78 [00:17<00:00,  5.53it/s]Fetching 78 files:  96%|█████████▌| 75/78 [00:17<00:00,  4.59it/s]Fetching 78 files: 100%|██████████| 78/78 [00:18<00:00,  4.12it/s]Fetching 78 files: 100%|██████████| 78/78 [00:18<00:00,  4.16it/s]
+
+trajlens lint: sreetz-nv/so101_teleop_vials_rack_left
+  version  : v3.0
+  episodes : 75
+  frames   : 18250
+
+  ✔ INFO  SEMANTIC.FEATURE_DIMENSIONALITY
+           All feature column widths match their declared shapes.
+  ✔ INFO  SEMANTIC.TASK_INTEGRITY
+           All task_index references are defined and map to non-empty descriptions.
+  ✔ INFO  SEMANTIC.CAMERA_INTRINSICS_PLAUSIBLE
+           No camera intrinsics field found in features map (the LeRobot standard format does not include intrinsics; this check is advisory and skipped).
+  ✔ INFO  SEMANTIC.LANGUAGE_PRESENT
+           All episodes have at least one non-empty language task description.
+  ✔ INFO  STATISTICAL.STATS_MATCH_DATA
+           Skipped STATISTICAL.STATS_MATCH_DATA for Hub dataset (too slow over HTTP). Use --deep to verify stats.
+  ✔ INFO  STATISTICAL.PER_EPISODE_STATS_MATCH
+           Skipped STATISTICAL.PER_EPISODE_STATS_MATCH for Hub dataset (too slow over HTTP). Use --deep to verify stats.
+  ✔ INFO  STATISTICAL.VALUE_SANITY
+           Skipped STATISTICAL.VALUE_SANITY for Hub dataset (too slow over HTTP). Use --deep to verify stats.
+  ✔ INFO  STRUCTURAL.VERSION_DETECTED
+           Detected format version: v3.0
+  ✔ INFO  STRUCTURAL.SCHEMA_CONSISTENCY
+           All Parquet shards conform to the declared feature schema.
+  ✔ INFO  STRUCTURAL.INDEX_CONTINUITY
+           Frame and episode indices are contiguous with no gaps or duplicates.
+  ✔ INFO  STRUCTURAL.METADATA_DATA_AGREEMENT
+           Declared episode lengths and from/to boundaries agree with actual Parquet row counts.
+  ✔ INFO  STRUCTURAL.PATH_TEMPLATE_RESOLVES
+           All declared shard paths resolve to readable files.
+  ✔ INFO  STRUCTURAL.ORPHAN_SHARD
+           No orphan shards found; every data/video shard on disk is referenced.
+  ✔ INFO  TEMPORAL.TIMESTAMP_MONOTONIC
+           Timestamps are strictly increasing within every episode.
+  ✔ INFO  TEMPORAL.TIMESTAMP_SPACING
+           Timestamp spacing is consistent with fps=30 within decoder tolerance (0.0001s).
+  ✔ INFO  KNOWNBUG.TIMESTAMP_DRIFT
+           No timestamp drift detected (cumulative drift 0.000000s < decoder tolerance 0.0001s).
+  ✔ INFO  VIDEO.DECODABLE_SPOTCHECK
+           Skipped VIDEO.DECODABLE_SPOTCHECK for Hub dataset (too slow over HTTP). Use --deep to verify video.
+
+  Severity    Count  
+  FAIL            0  
+  WARN            0  
+  ERROR           0  
+  INFO           17  
+
+  Trust score : 100/100  (formula v1.0)
+  Grade       : PASS
+

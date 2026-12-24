@@ -1,0 +1,16 @@
+episode,frame,seconds,joint,command_jump,arm_moved,frozen_before
+4,200,6.67,wrist_flex.pos,26.5,38.5,0
+21,119,3.97,wrist_flex.pos,-29.5,-36.4,0
+23,125,4.17,wrist_flex.pos,-20.1,-30.6,0
+25,218,7.27,shoulder_lift.pos,-27.9,-42.9,0
+25,218,7.27,wrist_flex.pos,21.8,36.1,0
+31,222,7.4,wrist_flex.pos,25.5,29.6,0
+47,225,7.5,wrist_flex.pos,33.0,45.6,0
+57,196,6.53,shoulder_lift.pos,-26.2,-37.2,0
+57,196,6.53,wrist_flex.pos,33.4,49.0,0
+59,174,5.8,shoulder_lift.pos,-21.5,-34.1,0
+59,174,5.8,wrist_flex.pos,23.9,36.8,0
+64,148,4.93,shoulder_lift.pos,24.5,31.6,0
+64,148,4.93,wrist_flex.pos,-20.1,-27.2,0
+67,258,8.6,shoulder_lift.pos,-20.5,-30.0,0
+67,258,8.6,wrist_flex.pos,33.4,42.4,0

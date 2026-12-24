@@ -12,6 +12,8 @@ I went through a public SO-101 dataset looking for sudden jumps in the arm comma
 
 I removed those episodes, I didn't repair them. It cost 2,402 frames (13.2%).
 
+0 here means no single arm joint changes by more than 20 in one frame. It doesn't mean the copy is clean: [three similar jumps are still in it](#i-wasnt-the-first).
+
 ## Dataset
 
 [`sreetz-nv/so101_teleop_vials_rack_left`](https://huggingface.co/datasets/sreetz-nv/so101_teleop_vials_rack_left): 75 teleoperated episodes, 30 fps, LeRobot v3.0. It's all simulation, NVIDIA lists it as [sim-only](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html) in their SO-101 course.
@@ -61,11 +63,23 @@ If I smoothed the commands, they wouldn't match what the arm did anymore. Droppi
 
 jbpark0826 had already [audited this dataset](https://discuss.huggingface.co/t/report-cards-01-three-public-lerobot-datasets-audited/191907) and reported 15 jumps, which is how I got here. That thread also looks at how the arm ramps up after the command, and leaves the cause open.
 
-Both of us got 15, but it's not the same 15. The audit flagged 15 episodes, with its own threshold and the gripper included. Mine is 15 joint jumps in 10 episodes, without the gripper. So at least 5 of the episodes flagged there are still in my copy. I haven't compared the two lists.
+Both of us got 15, but it's not the same 15. The audit flagged 15 episodes, I found 15 joint jumps in 10 episodes. I compared the two using the [audit's published results](https://github.com/parkjb0826/roboaudit/tree/HEAD/demo/demo_data/sreetz_so101_teleop_vials): all 10 of mine are in its list, and it has 5 more. Those 5 are still in my copy.
+
+| Episode | Frame | What jumps | Biggest arm joint change | Gripper change |
+|---:|---:|---|---:|---:|
+| 1 | 96 | several joints together | 17.0 | 0.0 |
+| 42 | 277 | several joints together | 17.1 | 0.0 |
+| 61 | 253 | several joints together | 17.0 | 0.1 |
+| 30 | 84 | gripper | 4.1 | 30.1 |
+| 34 | 241 | gripper | 1.4 | 31.7 |
+
+(Episode numbers are from the original dataset.)
+
+I missed them because I check each joint on its own and skip the gripper. The audit combines all the joints into one number. Episodes 1, 42 and 61 look like the same kind of jump as my 10, just spread over several joints. In 30 and 34 only the gripper jumps, which could simply be a fast open or close.
 
 ## Keep in mind
 
-- 20 is a number I picked. Another limit gives other episodes.
+- 20 is a number I picked, and it matters. At 15 I would flag 15 episodes (20.4% of the frames), at 18 it's 11 (14.5%), at 25 only 7 (9.3%).
 - The remaining 65 episodes still point to their original video files.
 - Still frames around the 10 jumps show the arm speeding up, with no visible cut. They don't show why.
 - I haven't trained anything on this, so I can't say if it helps.
